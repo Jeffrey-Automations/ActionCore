@@ -2,8 +2,8 @@
 
 [English](../README.md) | [繁體中文](README_zh-TW.md) | **简体中文**
 
-`je_action_core` 是 [APITestka](https://github.com/Integration-Automation/APITestka)、[LoadDensity](https://github.com/Integration-Automation/LoadDensity)、
-[MailThunder](https://github.com/Integration-Automation/MailThunder) 与 [FileAutomation](https://github.com/Integration-Automation/FileAutomation)
+`je_action_core` 是 [APITestka](https://github.com/Jeffrey-Automations/APITestka)、[LoadDensity](https://github.com/Jeffrey-Automations/LoadDensity)、
+[MailThunder](https://github.com/Jeffrey-Automations/MailThunder) 与 [FileAutomation](https://github.com/Jeffrey-Automations/FileAutomation)
 共用的关键字驱动 action 执行器。这四个项目原本各自带着一份相同的执行器、包管理器、回调执行器、action 文件读写与
 socket 服务器。这个包取代那些副本：每个项目用自己的命令前缀、文档键、异常类与消息来配置它。
 
@@ -136,7 +136,7 @@ package_manager.set_allow_arbitrary_packages(False)   # 其他包在导入前就
 FileAutomation（`FA_`）而做的。`architecture.md` §6 列出其中哪些已经改用它，以及各自用了哪些部件与配置。
 四个项目的 TCP 服务器都运行在 `socket_server` 上：LoadDensity 用 JSON 信封令牌、分帧与 TLS，FileAutomation 用 `AUTH` 标头与它的访问控制列表。
 
-[WebRunner](https://github.com/Integration-Automation/WebRunner)（`WR_`）的 action 执行器也运行在它上面。它自己的 action 格式
+[WebRunner](https://github.com/Jeffrey-Automations/WebRunner)（`WR_`）的 action 执行器也运行在它上面。它自己的 action 格式
 （`[name, [args], {kwargs}]`）是一个解析器，重试与 action span 包在 `attempt` 外面。失败截图放进 `failure_record`，
 重复的 action 会编号（`DuplicateKeys.NUMBER`）。
 

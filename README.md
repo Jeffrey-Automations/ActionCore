@@ -3,8 +3,8 @@
 **English** | [繁體中文](README/README_zh-TW.md) | [简体中文](README/README_zh-CN.md)
 
 `je_action_core` is the keyword-driven action executor shared by
-[APITestka](https://github.com/Integration-Automation/APITestka), [LoadDensity](https://github.com/Integration-Automation/LoadDensity),
-[MailThunder](https://github.com/Integration-Automation/MailThunder) and [FileAutomation](https://github.com/Integration-Automation/FileAutomation).
+[APITestka](https://github.com/Jeffrey-Automations/APITestka), [LoadDensity](https://github.com/Jeffrey-Automations/LoadDensity),
+[MailThunder](https://github.com/Jeffrey-Automations/MailThunder) and [FileAutomation](https://github.com/Jeffrey-Automations/FileAutomation).
 Each of them carried its own copy of the same executor, package manager, callback executor, action-file reader
 and socket server. This package replaces those copies: a project configures it with its own command prefix,
 document key, exceptions and messages.
@@ -144,7 +144,7 @@ the projects this package is for. `architecture.md` §6 lists which of them have
 settings each one uses. All four run their TCP servers on `socket_server`: LoadDensity with the JSON-envelope
 token, framing and TLS, FileAutomation with the `AUTH` header and its ACL.
 
-[WebRunner](https://github.com/Integration-Automation/WebRunner) (`WR_`) runs its action executor on it as well. Its
+[WebRunner](https://github.com/Jeffrey-Automations/WebRunner) (`WR_`) runs its action executor on it as well. Its
 own action format (`[name, [args], {kwargs}]`) is a parser, and its retries and action span wrap `attempt`.
 Failure screenshots go into `failure_record`, and repeated actions are numbered (`DuplicateKeys.NUMBER`).
 
