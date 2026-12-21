@@ -9,7 +9,8 @@ Each of them carried its own copy of the same executor, package manager, callbac
 and socket server. This package replaces those copies: a project configures it with its own command prefix,
 document key, exceptions and messages.
 
-It has no dependencies and supports Python 3.11 to 3.14.
+It has no dependencies and supports Python 3.11 to 3.14. The package is marked alpha
+(`Development Status :: 3 - Alpha`), so its interfaces can still change between releases.
 
 ## Contents
 
@@ -17,9 +18,11 @@ It has no dependencies and supports Python 3.11 to 3.14.
 - [Actions](#actions)
 - [Quick start](#quick-start)
 - [The pieces](#the-pieces)
+- [Request results](#request-results)
 - [Package gate](#package-gate)
 - [Socket server protocol](#socket-server-protocol)
 - [Who uses it](#who-uses-it)
+- [Project layout](#project-layout)
 - [Development](#development)
 - [Security](#security)
 - [License](#license)
@@ -148,7 +151,16 @@ token, framing and TLS, FileAutomation with the `AUTH` header and its ACL.
 own action format (`[name, [args], {kwargs}]`) is a parser, and its retries and action span wrap `attempt`.
 Failure screenshots go into `failure_record`, and repeated actions are numbered (`DuplicateKeys.NUMBER`).
 
-n and an ACL.
+## Project layout
+
+```
+je_action_core/      the package (one module per row of "The pieces")
+test/                pytest suite
+docs/updates/        monthly record of finished work
+architecture.md      layers and the contracts with the projects that use it
+progress.md          outstanding work
+README/              translated READMEs (繁體中文, 简体中文)
+```
 
 ## Development
 
